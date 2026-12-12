@@ -26,6 +26,7 @@ import ResetPassword from './auth/reset-password/index.jsx';
 import SignUpPage from './auth/sign-up/index.jsx';
 import PublicResumeView from './my-resume/[resumeId]/public/index.jsx';
 import { GoogleOAuthProvider } from '@react-oauth/google';
+import { Analytics } from '@vercel/analytics/react';
 
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 
@@ -80,6 +81,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <AuthProvider>
         <RouterProvider router={router} />
+        <Analytics />
       </AuthProvider>
     </GoogleOAuthProvider>
   </React.StrictMode>,
